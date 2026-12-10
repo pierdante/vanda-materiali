@@ -44,17 +44,23 @@ def gradiente(w, h, c1, c2):
 
 
 def a_capo(d, testo, font, larghezza):
-    righe, riga = [], ""
-    for parola in testo.split():
-        prova = (riga + " " + parola).strip()
-        if d.textlength(prova, font=font) <= larghezza:
-            riga = prova
-        else:
-            if riga:
-                righe.append(riga)
-            riga = parola
-    if riga:
-        righe.append(riga)
+    """Va a capo da sola, ma rispetta gli a capo scritti a mano: «|» o «\\n»."""
+    testo = testo.replace("\\n", "\n").replace("|", "\n")
+    righe = []
+    for blocco in testo.split("\n"):
+        riga = ""
+        for parola in blocco.split(" "):  # solo spazi normali: lo spazio inseparabile tiene unite le parole
+            if not parola:
+                continue
+            prova = (riga + " " + parola).strip()
+            if d.textlength(prova, font=font) <= larghezza:
+                riga = prova
+            else:
+                if riga:
+                    righe.append(riga)
+                riga = parola
+        if riga:
+            righe.append(riga)
     return righe
 
 

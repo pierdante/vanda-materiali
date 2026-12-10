@@ -26,6 +26,7 @@ Se non riesci a scaricare il repository, **fermati e dillo**: non ricostruire il
 ## Testi
 
 - Titolo breve, al massimo due righe. Invito: una riga.
+- Lo script va a capo da solo. Per scegliere tu dove andare a capo, metti `|` nel punto giusto: `--titolo "Tre confezioni, | ne paghi due"`. Va a capo dove la frase fa una pausa naturale, di solito dopo la virgola.
 - Claim di meccanismo sì (come agisce, cosa contiene). Claim di esito mai: niente «previene», «riduce», «protegge da», «abbassa il rischio».
 - Le frasi sul prodotto si prendono da quelle approvate in Polaris360. Se non ci sono, scrivi solo nome, formato e offerta.
 
